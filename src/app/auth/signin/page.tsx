@@ -15,7 +15,9 @@ const SignIn = () => {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string>("");
-  const [demoLoading, setDemoLoading] = useState<"patient" | "admin" | null>(null);
+  const [demoLoading, setDemoLoading] = useState<"patient" | "admin" | null>(
+    null
+  );
 
   const demoPatientCredentials = {
     email: "patient@mail.com",
@@ -100,7 +102,9 @@ const SignIn = () => {
       if (res?.ok) {
         await handleSuccessfulSignIn();
       } else {
-        setError("Demo login failed. Please verify the configured credentials.");
+        setError(
+          "Demo login failed. Please verify the configured credentials."
+        );
       }
     } catch (err) {
       console.error("Demo Sign In Error:", err);
@@ -247,9 +251,6 @@ const SignIn = () => {
                 <span className="px-2 bg-white">Quick sign-in</span>
               </div>
             </div>
-            <p className="mt-4 text-xs text-gray-500 text-center">
-              Configure credentials in <code>signin/page.tsx</code> to enable these buttons.
-            </p>
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
               <button
                 type="button"
@@ -257,7 +258,9 @@ const SignIn = () => {
                 disabled={demoLoading !== null || isLoading}
                 className="inline-flex justify-center items-center rounded-md border border-teal-200 bg-teal-50 px-4 py-2 text-sm font-medium text-teal-700 hover:bg-teal-100 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {demoLoading === "patient" ? "Signing in..." : "Sign in as Patient"}
+                {demoLoading === "patient"
+                  ? "Signing in..."
+                  : "Sign in as Patient"}
               </button>
               <button
                 type="button"
